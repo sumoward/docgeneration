@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "docgeneration"
+version = "0.1.0"
+description = "Convert markup and generate documents locally"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["docx-mailmerge2>=1.0.4,<2"]
+
+[project.optional-dependencies]
+dev = ["ruff>=0.11,<1"]
+
+[project.scripts]
+docgeneration = "docgeneration:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+py-modules = ["docgeneration"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
