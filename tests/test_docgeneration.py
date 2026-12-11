@@ -117,6 +117,14 @@ class TestDocGeneration(unittest.TestCase):
         self.assertEqual(main(args), 0)
         self.assertEqual(self.document_text(output), "Júlia & Co <example>")
 
+    def test_merge_accepts_utf8_bom(self):
+        args, output = self.merge_arguments({"Name": "Júlia"})
+        fields = Path(args[2])
+        contents = fields.read_text(encoding="utf-8")
+        fields.write_text(contents, encoding="utf-8-sig")
+        self.assertEqual(main(args), 0)
+        self.assertEqual(self.document_text(output), "Júlia")
+
     def test_merge_rejects_unknown_and_missing_fields(self):
         args, output = self.merge_arguments({"Nmae": "Example"})
         errors = io.StringIO()

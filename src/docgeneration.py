@@ -71,7 +71,7 @@ def merge_docx(template: Path, fields: Path, output: Path) -> None:
     """Fill a DOCX template with string values from a JSON object."""
     _require_suffix(template, ".docx")
     _require_suffix(output, ".docx")
-    data = json.loads(fields.read_text(encoding="utf-8"))
+    data = json.loads(fields.read_text(encoding="utf-8-sig"))
     if not isinstance(data, dict) or not all(
         isinstance(value, str) for value in data.values()
     ):
