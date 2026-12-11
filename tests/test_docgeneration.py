@@ -105,11 +105,17 @@ class TestDocGeneration(unittest.TestCase):
         source = self.workspace / "report.md"
         source.write_text("# Report", encoding="utf-8")
         output = self.workspace / "report.docx"
+        args = [
+            "convert",
+            str(source),
+            str(output),
+            "--from",
+            "markdown",
+            "--to",
+            "docx",
+        ]
         with patch("docgeneration._run", return_value=b"document") as run:
-            self.assertEqual(
-                main(["convert", str(source), str(output), "--from", "markdown", "--to", "docx"]),
-                0,
-            )
+            self.assertEqual(main(args), 0)
         self.assertEqual(run.call_args.args[1][-2:], ["-o", "-"])
 
     def test_merge_docx(self):
