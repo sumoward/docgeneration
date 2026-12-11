@@ -9,7 +9,10 @@ conversion API is needed.
 Use Python 3.10 or later. Install [Pandoc](https://pandoc.org/installing.html)
 (3.x) for markup conversion and [LibreOffice Writer](https://www.libreoffice.org/download/download-libreoffice/)
 for PDF export. Put `pandoc` and `soffice` on your PATH; neither is required
-for DOCX mail merge.
+for DOCX mail merge. For DOCX conversion, use an official Pandoc release
+binary with embedded data files. Some distro packages (including Ubuntu
+24.04's Pandoc package) store those files separately, where Pandoc's sandbox
+cannot read them.
 
 From the repository root:
 

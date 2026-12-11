@@ -21,7 +21,12 @@ jobs:
       - name: Install document converters
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends pandoc libreoffice-writer fonts-dejavu-core
+          sudo apt-get install -y --no-install-recommends libreoffice-writer fonts-dejavu-core
+          curl --fail --silent --show-error --location --output pandoc.deb \
+            https://github.com/jgm/pandoc/releases/download/3.9/pandoc-3.9-1-amd64.deb
+          echo 'f95d6e280da0daec1297bc2608bd537de563eadc31b56088d258532abcd257f4  pandoc.deb' | sha256sum --check
+          sudo dpkg -i pandoc.deb
+          rm pandoc.deb
           pandoc --version
           soffice --version
       - run: python -m pip install '.[dev]'
