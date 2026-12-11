@@ -101,6 +101,17 @@ class TestDocGeneration(unittest.TestCase):
             with self.assertRaisesRegex(DocumentError, "pandoc is not on PATH"):
                 self.doc1.parseDoc("hi", "markdown", "html")
 
+    def test_convert_docx_explicitly_requests_stdout(self):
+        source = self.workspace / "report.md"
+        source.write_text("# Report", encoding="utf-8")
+        output = self.workspace / "report.docx"
+        with patch("docgeneration._run", return_value=b"document") as run:
+            self.assertEqual(
+                main(["convert", str(source), str(output), "--from", "markdown", "--to", "docx"]),
+                0,
+            )
+        self.assertEqual(run.call_args.args[1][-2:], ["-o", "-"])
+
     def test_merge_docx(self):
         args, output = self.merge_arguments({"Name": "Júlia & Co <example>"})
         self.assertEqual(main(args), 0)

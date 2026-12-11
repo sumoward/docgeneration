@@ -52,7 +52,7 @@ def _convert(text: str, input_type: str, output_type: str) -> bytes:
         raise DocumentError(f"Unsupported output format: {output_type}")
     return _run(
         "pandoc",
-        ["--sandbox", f"--from={input_type}", f"--to={output_type}"],
+        ["--sandbox", f"--from={input_type}", f"--to={output_type}", "-o", "-"],
         data=text.encode("utf-8"),
     )
 
