@@ -55,6 +55,9 @@ docgeneration merge template.docx fields.json output/letter.docx
 
 Provide one string per field. Names are case-sensitive; missing or unknown field
 names produce an error. Use an empty string for a deliberately blank field.
+Use standalone merge fields: the merge does not recalculate Word `IF` fields,
+so a condition that uses a nested merge field can still show its old result
+in the generated DOCX or PDF.
 
 ### Export a PDF
 
