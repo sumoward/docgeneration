@@ -88,3 +88,11 @@ python -m unittest discover -s tests -v
 
 Tests skip the Pandoc and LibreOffice checks when those executables are missing.
 CI installs both so it checks every document workflow.
+
+## Documentation
+
+- [Wiki](https://github.com/sumoward/docgeneration/wiki) — project notes and AI lessons learned. In-repo seed pages are under [`wiki/`](wiki/Home.md) until published to the GitHub wiki.
+- [Contributing](CONTRIBUTING.md)
+- [Security](SECURITY.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- Licence: MIT — see [`LICENSE`](LICENSE).
